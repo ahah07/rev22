@@ -1,0 +1,1539 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>요한계시록 22장 빈칸 채우기 학습</title>
+
+    <!-- 공유 시 예쁜 미리보기를 위한 Open Graph 메타태그 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="요한계시록 22장 빈칸 채우기 & 아케이드 게임">
+    <meta property="og:description" content="개역한글 요한계시록 22장 1~21절 빈칸 채우기 암송 학습 및 제한시간 타임어택 게임">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="요한계시록 22장 빈칸 채우기 학습">
+    <meta name="twitter:description" content="총 21문항 25개 괄호 암송 및 아케이드 타임어택 게임">
+
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        paper: '#FAF8F5',
+                        ink: '#292524',
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .blank-input {
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            font-size: max(1rem, 1em);
+        }
+        .blank-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+        .toast-exit { animation: fadeOut 0.25s ease-in forwards; }
+
+        /* 아케이드 게임 타격감 이펙트 */
+        @keyframes screenShake {
+            0%, 100% { transform: translateX(0); }
+            15%, 55% { transform: translateX(-10px); }
+            35%, 75% { transform: translateX(10px); }
+        }
+        @keyframes redFlash {
+            0% { background-color: rgba(244, 63, 94, 0.38); }
+            100% { background-color: rgba(244, 63, 94, 0); }
+        }
+        @keyframes popHit {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+        .arcade-shake { animation: screenShake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        .arcade-pop { animation: popHit 0.3s ease-out; }
+        .arcade-flash-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            opacity: 0;
+        }
+        .arcade-flash-overlay.active {
+            opacity: 1;
+            animation: redFlash 0.55s ease-out forwards;
+        }
+        .shatter-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 70;
+            border-radius: 3px;
+        }
+        /* 아케이드 결과 화면 리액션 애니메이션 */
+        @keyframes sadDroop {
+            0% { transform: translateY(-6px) rotate(0deg) scale(1); }
+            25% { transform: translateY(0) rotate(-10deg) scale(0.98); }
+            50% { transform: translateY(3px) rotate(8deg) scale(0.94); }
+            100% { transform: translateY(8px) rotate(-6deg) scale(0.92); opacity: 0.9; }
+        }
+        @keyframes victoryBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-18px) scale(1.18) rotate(-6deg); }
+            60% { transform: translateY(-8px) scale(1.1) rotate(6deg); }
+        }
+        .arcade-sad-droop { animation: sadDroop 1.4s ease-in-out forwards; }
+        .arcade-victory-bounce { animation: victoryBounce 0.9s ease-in-out 2; }
+    </style>
+</head>
+<body class="bg-paper text-ink dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-200 dark:selection:bg-indigo-900">
+
+    <!-- 상단 고정 헤더 -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-stone-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight text-stone-900 dark:text-white leading-tight">
+                            요한계시록 22장 빈칸 채우기
+                        </h1>
+                        <p class="text-xs text-stone-500 dark:text-slate-400">
+                            총 21문항 · 25개 괄호 · 개역한글 기준
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 우측 유틸리티 버튼 -->
+                <div class="flex items-center gap-1.5">
+                    <div class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 text-xs font-mono text-stone-600 dark:text-slate-300" title="학습 시간">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="timerDisplay">00:00</span>
+                    </div>
+                    <button id="toggleFontBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-100 dark:hover:bg-slate-700 text-xs font-medium text-stone-700 dark:text-slate-200 transition active:scale-95">
+                        명조체
+                    </button>
+                    <div class="flex items-center rounded-lg border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
+                        <button id="fontMinusBtn" type="button" class="px-2 py-1.5 hover:bg-stone-100 dark:hover:bg-slate-700 text-xs font-bold text-stone-600 dark:text-slate-300">가-</button>
+                        <button id="fontPlusBtn" type="button" class="px-2 py-1.5 border-l border-stone-200 dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-700 text-xs font-bold text-stone-600 dark:text-slate-300">가+</button>
+                    </div>
+                    <button id="themeToggleBtn" type="button" class="p-2 rounded-lg border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-100 dark:hover:bg-slate-700 text-stone-600 dark:text-amber-400 transition active:scale-95" title="화면 테마 전환">
+                        <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 실시간 현황 및 진행률 바 -->
+            <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                <div class="flex-1 min-w-[120px] h-2 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-indigo-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+                </div>
+                <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1 shrink-0 font-medium">
+                    <span class="text-stone-600 dark:text-slate-300">입력 <strong id="filledCount" class="text-indigo-600 dark:text-indigo-400">0</strong>/25</span>
+                    <span class="text-emerald-600 dark:text-emerald-400">정답 <strong id="correctCount">0</strong></span>
+                    <span class="text-rose-600 dark:text-rose-400">오답 <strong id="wrongCount">0</strong></span>
+                    <span class="text-amber-600 dark:text-amber-400">힌트 <strong id="hintUsedCount">0</strong></span>
+                    <span class="text-sky-600 dark:text-sky-400">정답확인 <strong id="revealUsedCount">0</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-28">
+        <!-- 컨트롤 패널 (모드 전환, 옵션, 필터) -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-4 mb-5 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- 보기 모드 전환 탭 -->
+                <div class="inline-flex p-1 rounded-xl bg-stone-100 dark:bg-slate-800 self-start flex-wrap gap-1">
+                    <button id="modeAllBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">
+                        전체 목록 보기
+                    </button>
+                    <button id="modeSingleBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white">
+                        한 구절씩 집중 보기
+                    </button>
+                    <button id="modeArcadeBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white">
+                        🎮 아케이드 게임
+                    </button>
+                </div>
+
+                <!-- 채점 옵션 토글 -->
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input id="ignoreSpacesToggle" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-stone-300 accent-indigo-600">
+                        <span class="text-stone-700 dark:text-slate-300 font-medium">띄어쓰기 무시 채점</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input id="instantCheckToggle" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-stone-300 accent-indigo-600">
+                        <span class="text-stone-700 dark:text-slate-300 font-medium">정답 시 자동 이동</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input id="showHintAllToggle" type="checkbox" class="w-4 h-4 rounded text-amber-500 border-stone-300 accent-amber-500">
+                        <span class="text-stone-700 dark:text-slate-300 font-medium">전체 초성 힌트 보기</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 전체 목록 모드일 때만 보이는 필터 & 도움말 -->
+            <div id="filterRow" class="mt-3.5 pt-3.5 border-t border-stone-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-stone-400 mr-1">필터:</span>
+                    <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-full font-medium bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition">전체 (21)</button>
+                    <button data-filter="unsolved" class="filter-btn px-2.5 py-1 rounded-full font-medium bg-stone-50 dark:bg-slate-800 text-stone-600 dark:text-slate-400 border border-stone-200 dark:border-slate-700 transition">미완성</button>
+                    <button data-filter="wrong" class="filter-btn px-2.5 py-1 rounded-full font-medium bg-stone-50 dark:bg-slate-800 text-stone-600 dark:text-slate-400 border border-stone-200 dark:border-slate-700 transition">오답 포함</button>
+                </div>
+                <p class="text-stone-400 dark:text-slate-500">
+                    Tip: 정답을 입력하면 자동으로 다음 빈칸으로 이동합니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- 채점 결과 요약 배너 -->
+        <div id="resultBanner" class="hidden mb-5 rounded-2xl p-4 sm:p-5 border shadow-sm transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 id="bannerTitle" class="text-lg font-bold"></h2>
+                    <p id="bannerDesc" class="text-sm mt-0.5 opacity-90"></p>
+                    <p id="bannerUsageLog" class="text-xs mt-1.5 opacity-80"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="retryWrongBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 text-stone-800 dark:text-slate-100 border border-black/10 dark:border-white/10 text-xs sm:text-sm font-semibold hover:bg-white dark:hover:bg-slate-800 transition shadow-sm">
+                        오답·빈칸만 다시 풀기
+                    </button>
+                    <button id="copyResultBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 text-stone-800 dark:text-slate-100 border border-black/10 dark:border-white/10 text-xs sm:text-sm font-semibold hover:bg-white dark:hover:bg-slate-800 transition shadow-sm">
+                        결과 복사
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 문제 목록 컨테이너 -->
+        <div id="quizContainer" class="space-y-4"></div>
+
+        <!-- 아케이드 게임 전용 컨테이너 -->
+        <section id="arcadeContainer" class="hidden">
+            <!-- 시작 화면 -->
+            <div id="arcadeStartScreen" class="bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-8 sm:p-12 text-center shadow-lg">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-3xl shadow-lg">
+                    🎮
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">아케이드 타임어택</h2>
+                <p class="mt-2 text-sm sm:text-base text-stone-600 dark:text-slate-400 max-w-md mx-auto">
+                    랜덤으로 나오는 구절의 빈칸을 제한 시간 안에 채워 부숴버리세요!<br>
+                    연속 정답 시 <strong>콤보 보너스</strong>가 쌓입니다.
+                </p>
+
+                <div class="mt-6 flex items-center justify-center gap-2 flex-wrap">
+                    <span class="text-xs font-semibold text-stone-500 dark:text-slate-400 mr-1">제한 시간:</span>
+                    <button type="button" data-arcade-time="20" class="arcade-time-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-stone-700 dark:text-slate-300 transition">여유 (20초)</button>
+                    <button type="button" data-arcade-time="15" class="arcade-time-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-indigo-500 bg-indigo-600 text-white transition">보통 (15초)</button>
+                    <button type="button" data-arcade-time="10" class="arcade-time-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-stone-700 dark:text-slate-300 transition">스피드 (10초)</button>
+                </div>
+
+                <button id="arcadeStartBtn" type="button" class="mt-8 px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-lg font-extrabold shadow-xl shadow-indigo-500/25 transition active:scale-95">
+                    게임 시작하기 🔥
+                </button>
+            </div>
+
+            <!-- 플레이 화면 -->
+            <div id="arcadePlayScreen" class="hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 px-5 py-3 shadow-sm">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <span class="text-[11px] font-semibold text-stone-400 uppercase block">SCORE</span>
+                            <span id="arcadeScore" class="text-xl font-black text-indigo-600 dark:text-indigo-400 font-mono">0</span>
+                        </div>
+                        <div class="h-8 w-px bg-stone-200 dark:bg-slate-800"></div>
+                        <div>
+                            <span class="text-[11px] font-semibold text-stone-400 uppercase block">COMBO</span>
+                            <span id="arcadeCombo" class="text-xl font-black text-amber-500 font-mono">0</span>
+                        </div>
+                        <div class="h-8 w-px bg-stone-200 dark:bg-slate-800"></div>
+                        <div>
+                            <span class="text-[11px] font-semibold text-stone-400 uppercase block">STAGE</span>
+                            <span id="arcadeStage" class="text-base font-bold text-stone-700 dark:text-slate-200 font-mono">1 / 21</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1" id="arcadeLives" title="남은 기회">
+                        <span class="text-xl">❤️</span>
+                        <span class="text-xl">❤️</span>
+                        <span class="text-xl">❤️</span>
+                    </div>
+                </div>
+
+                <!-- 타이머 바 -->
+                <div class="relative h-4 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner">
+                    <div id="arcadeTimerBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-100 rounded-full" style="width: 100%;"></div>
+                    <span id="arcadeTimerText" class="absolute inset-0 flex items-center justify-center text-[11px] font-black text-stone-900 dark:text-white drop-shadow">15.0s</span>
+                </div>
+
+                <!-- 문제 카드 -->
+                <div id="arcadeCard" class="relative bg-white dark:bg-slate-900 rounded-3xl border-2 border-stone-200 dark:border-slate-700 p-6 sm:p-10 shadow-xl transition-colors duration-200">
+                    <div class="flex items-center justify-between mb-5">
+                        <span id="arcadeRef" class="px-3 py-1 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-extrabold text-sm sm:text-base">계 22:1</span>
+                        <span id="arcadeFeedbackBadge" class="hidden px-3 py-1 rounded-full text-sm font-black"></span>
+                    </div>
+
+                    <div id="arcadeVerseBody" class="text-xl sm:text-2xl leading-[2.4] font-medium text-stone-900 dark:text-white break-keep"></div>
+
+                    <div class="mt-8 flex items-center justify-between gap-3">
+                        <button id="arcadeQuitBtn" type="button" class="px-4 py-2 rounded-xl border border-stone-300 dark:border-slate-700 text-xs font-semibold text-stone-500 hover:bg-stone-100 dark:hover:bg-slate-800 transition">
+                            그만두기
+                        </button>
+                        <button id="arcadeSubmitBtn" type="button" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition active:scale-95">
+                            제출 (Enter)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 게임 종료 화면 -->
+            <div id="arcadeResultScreen" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-stone-200 dark:border-slate-800 p-8 sm:p-12 text-center shadow-xl">
+                <div id="arcadeResultEmoji" class="text-5xl mb-3">🏆</div>
+                <h2 id="arcadeResultTitle" class="text-2xl sm:text-3xl font-black text-stone-900 dark:text-white">게임 종료!</h2>
+                <p id="arcadeResultSub" class="mt-1 text-sm text-stone-500 dark:text-slate-400">수고하셨습니다!</p>
+
+                <div class="mt-6 grid grid-cols-3 gap-3 max-w-md mx-auto">
+                    <div class="p-3 rounded-2xl bg-stone-50 dark:bg-slate-800">
+                        <span class="text-[11px] text-stone-400 font-semibold block">최종 점수</span>
+                        <span id="arcadeFinalScore" class="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono">0</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-stone-50 dark:bg-slate-800">
+                        <span class="text-[11px] text-stone-400 font-semibold block">최고 콤보</span>
+                        <span id="arcadeFinalCombo" class="text-2xl font-black text-amber-500 font-mono">0</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-stone-50 dark:bg-slate-800">
+                        <span class="text-[11px] text-stone-400 font-semibold block">정답 구절</span>
+                        <span id="arcadeFinalCleared" class="text-2xl font-black text-emerald-500 font-mono">0</span>
+                    </div>
+                </div>
+
+                <!-- 틀린 문제 복습 목록 -->
+                <div id="arcadeWrongSummary" class="hidden mt-6 max-w-lg mx-auto text-left bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-4">
+                    <h3 class="text-sm font-extrabold text-rose-700 dark:text-rose-300 mb-2">❌ 틀린 구절 복습</h3>
+                    <div id="arcadeWrongList" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-xs sm:text-sm"></div>
+                </div>
+
+                <button id="arcadeRetryBtn" type="button" class="mt-8 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-base font-extrabold shadow-lg transition active:scale-95">
+                    다시 도전하기 🔄
+                </button>
+            </div>
+        </section>
+
+        <!-- 빈 상태 -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-stone-300 dark:border-slate-700">
+            <div class="text-4xl mb-3">✨</div>
+            <p class="text-base font-semibold text-stone-700 dark:text-slate-200">해당 조건의 문제가 없습니다.</p>
+            <button id="resetFilterBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+                전체 문제 보기
+            </button>
+        </div>
+
+        <!-- 한 구절씩 집중 보기 하단 네비게이션 -->
+        <div id="singleNav" class="hidden mt-5 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-sm">
+            <button id="prevVerseBtn" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-200 font-semibold text-sm hover:bg-stone-100 dark:hover:bg-slate-800 disabled:opacity-40 transition">
+                ← 이전 구절
+            </button>
+            <div class="text-center">
+                <span id="singleCounter" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">1 / 21</span>
+            </div>
+            <button id="nextVerseBtn" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 disabled:opacity-40 transition">
+                다음 구절 →
+            </button>
+        </div>
+    </main>
+
+    <!-- 하단 고정 액션 바 -->
+    <div id="bottomActionBar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-stone-200 dark:border-slate-800 shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.08)]">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <button id="resetAllBtn" type="button" class="px-3 py-2.5 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-stone-700 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition active:scale-95">
+                    초기화
+                </button>
+                <button id="revealAllBtn" type="button" class="px-3 py-2.5 rounded-xl border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-xs sm:text-sm font-semibold transition active:scale-95">
+                    전체 정답 보기
+                </button>
+            </div>
+            <button id="gradeAllBtn" type="button" class="px-5 sm:px-7 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-sm font-bold shadow-md transition active:scale-95 flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>전체 채점하기</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 커스텀 확인 모달 -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-700 max-w-sm w-full p-6 shadow-2xl">
+            <h3 id="modalTitle" class="text-lg font-bold text-stone-900 dark:text-white">알림</h3>
+            <p id="modalMessage" class="mt-2 text-sm text-stone-600 dark:text-slate-300 leading-relaxed whitespace-pre-line"></p>
+            <div class="mt-6 flex items-center justify-end gap-2">
+                <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-stone-300 dark:border-slate-700 text-sm font-semibold text-stone-700 dark:text-slate-300">취소</button>
+                <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 메시지 -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-stone-900/95 dark:bg-white/95 text-white dark:text-stone-900 text-xs sm:text-sm font-medium shadow-lg whitespace-nowrap pointer-events-none"></div>
+
+    <!-- 아케이드 오답 붉은 플래시 오버레이 -->
+    <div id="arcadeFlashOverlay" class="arcade-flash-overlay"></div>
+
+    <script>
+        const QUIZ_DATA = [
+            { id: 1, ref: "계 22:1", segments: ["또 저가 수정같이 맑은 ", { id: 1, num: "①", answer: "생명수의 강" }, "을 내게 보이니 하나님과 및 어린양의 보좌로부터 나서"] },
+            { id: 2, ref: "계 22:2", segments: ["길 가운데로 흐르더라 강 좌우에 생명나무가 있어 ", { id: 2, num: "②", answer: "열두 가지 실과" }, "를 맺히되 달마다 그 실과를 맺히고 그 나무 잎사귀들은 ", { id: 3, num: "③", answer: "만국을 소성" }, "하기 위하여 있더라"] },
+            { id: 3, ref: "계 22:3", segments: ["다시 ", { id: 4, num: "④", answer: "저주가 없으며" }, " 하나님과 그 어린양의 보좌가 그 가운데 있으리니 그의 종들이 그를 섬기며"] },
+            { id: 4, ref: "계 22:4", segments: [{ id: 5, num: "⑤", answer: "그의 얼굴" }, "을 볼 터이요 그의 이름도 저희 이마에 있으리라"] },
+            { id: 5, ref: "계 22:5", segments: ["다시 밤이 없겠고 ", { id: 6, num: "⑥", answer: "등불과 햇빛" }, "이 쓸데없으니 이는 주 하나님이 저희에게 비취심이라 저희가 ", { id: 7, num: "⑦", answer: "세세토록 왕노릇" }, " 하리로다"] },
+            { id: 6, ref: "계 22:6", segments: ["또 그가 내게 말하기를 이 말은 신실하고 참된지라 주 곧 선지자들의 영의 하나님이 그의 종들에게 ", { id: 8, num: "⑧", answer: "결코 속히 될 일" }, "을 보이시려고 그의 천사를 보내셨도다"] },
+            { id: 7, ref: "계 22:7", segments: ["보라 내가 속히 오리니 이 책의 예언의 말씀을 ", { id: 9, num: "⑨", answer: "지키는 자가 복" }, "이 있으리라 하더라"] },
+            { id: 8, ref: "계 22:8", segments: ["이것들을 ", { id: 10, num: "⑩", answer: "보고 들은 자" }, "는 나 요한이니 내가 듣고 볼 때에 이 일을 내게 보이던 천사의 발 앞에 경배하려고 엎드렸더니"] },
+            { id: 9, ref: "계 22:9", segments: ["저가 내게 말하기를 나는 너와 네 형제 선지자들과 또 이 책의 말을 지키는 자들과 함께 된 종이니 그리하지 말고 오직 ", { id: 11, num: "⑪", answer: "하나님께 경배" }, "하라 하더라"] },
+            { id: 10, ref: "계 22:10", segments: ["또 내게 말하되 이 책의 예언의 말씀을 인봉하지 말라 ", { id: 12, num: "⑫", answer: "때가 가까우니라" }] },
+            { id: 11, ref: "계 22:11", segments: ["불의를 하는 자는 ", { id: 13, num: "⑬", answer: "그대로 불의" }, "를 하고 더러운 자는 그대로 더럽고 의로운 자는 그대로 의를 행하고 거룩한 자는 그대로 거룩되게 하라"] },
+            { id: 12, ref: "계 22:12", segments: ["보라 내가 속히 오리니 내가 줄 상이 내게 있어 각 사람에게 그의 ", { id: 14, num: "⑭", answer: "일한 대로 갚아" }, " 주리라"] },
+            { id: 13, ref: "계 22:13", segments: ["나는 알파와 오메가요 ", { id: 15, num: "⑮", answer: "처음과 나중" }, "이요 시작과 끝이라"] },
+            { id: 14, ref: "계 22:14", segments: ["그 두루마기를 빠는 자들은 복이 있으니 이는 저희가 생명나무에 나아가며 문들을 통하여 ", { id: 16, num: "⑯", answer: "성에 들어갈 권세" }, "를 얻으려 함이로다"] },
+            { id: 15, ref: "계 22:15", segments: ["개들과 술객들과 ", { id: 17, num: "⑰", answer: "행음자들과 살인자들" }, "과 우상 숭배자들과 및 거짓말을 좋아하며 지어내는 자마다 성 밖에 있으리라"] },
+            { id: 16, ref: "계 22:16", segments: ["나 ", { id: 18, num: "⑱", answer: "예수는 교회들" }, "을 위하여 내 사자를 보내어 이것들을 너희에게 증거하게 하였노라 나는 다윗의 뿌리요 자손이니 곧 ", { id: 19, num: "⑲", answer: "광명한 새벽별" }, "이라 하시더라"] },
+            { id: 17, ref: "계 22:17", segments: ["성령과 신부가 말씀하시기를 오라 하시는도다 듣는 자도 오라 할 것이요 목마른 자도 올 것이요 또 원하는 자는 ", { id: 20, num: "⑳", answer: "값없이 생명수" }, "를 받으라 하시더라"] },
+            { id: 18, ref: "계 22:18", segments: ["내가 이 책의 예언의 말씀을 듣는 각인에게 증거하노니 만일 누구든지 이것들 외에 더하면 하나님이 이 책에 ", { id: 21, num: "㉑", answer: "기록된 재앙들" }, "을 그에게 더하실 터이요"] },
+            { id: 19, ref: "계 22:19", segments: ["만일 누구든지 이 책의 ", { id: 22, num: "㉒", answer: "예언의 말씀" }, "에서 제하여 버리면 하나님이 이 책에 기록된 생명나무와 및 ", { id: 23, num: "㉓", answer: "거룩한 성에 참예함" }, "을 제하여 버리시리라"] },
+            { id: 20, ref: "계 22:20", segments: ["이것들을 증거하신 이가 가라사대 내가 ", { id: 24, num: "㉔", answer: "진실로 속히" }, " 오리라 하시거늘 아멘 주 예수여 오시옵소서"] },
+            { id: 21, ref: "계 22:21", segments: ["주 ", { id: 25, num: "㉕", answer: "예수의 은혜" }, "가 모든 자들에게 있을찌어다 아멘"] }
+        ];
+
+        const ALL_BLANKS = QUIZ_DATA.flatMap(q =>
+            q.segments.filter(seg => typeof seg === 'object').map(blank => ({ ...blank, questionId: q.id, ref: q.ref }))
+        );
+        const TOTAL_BLANKS = ALL_BLANKS.length;
+        const STORAGE_KEY = 'rev22_quiz_state_v2';
+
+        let state = {
+            answers: {}, results: {}, revealedVerses: {}, hintedVerses: {},
+            hintUsedVerses: {}, revealUsedVerses: {},
+            ignoreSpaces: true, instantCheck: true, showHintAll: false,
+            viewMode: 'all', currentIndex: 0, filter: 'all',
+            fontFamily: 'sans', fontSizeStep: 0, darkMode: false,
+            elapsedSeconds: 0, gradedOnce: false
+        };
+
+        let arcade = {
+            timeLimit: 15, timeLeft: 15, timerId: null,
+            queue: [], index: 0, score: 0, combo: 0,
+            maxCombo: 0, cleared: 0, lives: 3, locked: false,
+            wrongItems: []
+        };
+
+        let timerInterval = null, toastTimeout = null, modalConfirmHandler = null;
+
+        const els = {
+            quizContainer: document.getElementById('quizContainer'),
+            emptyState: document.getElementById('emptyState'),
+            progressBar: document.getElementById('progressBar'),
+            filledCount: document.getElementById('filledCount'),
+            correctCount: document.getElementById('correctCount'),
+            wrongCount: document.getElementById('wrongCount'),
+            hintUsedCount: document.getElementById('hintUsedCount'),
+            revealUsedCount: document.getElementById('revealUsedCount'),
+            timerDisplay: document.getElementById('timerDisplay'),
+            resultBanner: document.getElementById('resultBanner'),
+            bannerTitle: document.getElementById('bannerTitle'),
+            bannerDesc: document.getElementById('bannerDesc'),
+            bannerUsageLog: document.getElementById('bannerUsageLog'),
+            filterRow: document.getElementById('filterRow'),
+            singleNav: document.getElementById('singleNav'),
+            bottomActionBar: document.getElementById('bottomActionBar'),
+            singleCounter: document.getElementById('singleCounter'),
+            prevVerseBtn: document.getElementById('prevVerseBtn'),
+            nextVerseBtn: document.getElementById('nextVerseBtn'),
+            modeAllBtn: document.getElementById('modeAllBtn'),
+            modeSingleBtn: document.getElementById('modeSingleBtn'),
+            modeArcadeBtn: document.getElementById('modeArcadeBtn'),
+            arcadeContainer: document.getElementById('arcadeContainer'),
+            arcadeStartScreen: document.getElementById('arcadeStartScreen'),
+            arcadePlayScreen: document.getElementById('arcadePlayScreen'),
+            arcadeResultScreen: document.getElementById('arcadeResultScreen'),
+            arcadeStartBtn: document.getElementById('arcadeStartBtn'),
+            arcadeQuitBtn: document.getElementById('arcadeQuitBtn'),
+            arcadeRetryBtn: document.getElementById('arcadeRetryBtn'),
+            arcadeSubmitBtn: document.getElementById('arcadeSubmitBtn'),
+            arcadeScore: document.getElementById('arcadeScore'),
+            arcadeCombo: document.getElementById('arcadeCombo'),
+            arcadeStage: document.getElementById('arcadeStage'),
+            arcadeLives: document.getElementById('arcadeLives'),
+            arcadeTimerBar: document.getElementById('arcadeTimerBar'),
+            arcadeTimerText: document.getElementById('arcadeTimerText'),
+            arcadeCard: document.getElementById('arcadeCard'),
+            arcadeRef: document.getElementById('arcadeRef'),
+            arcadeFeedbackBadge: document.getElementById('arcadeFeedbackBadge'),
+            arcadeVerseBody: document.getElementById('arcadeVerseBody'),
+            arcadeFlashOverlay: document.getElementById('arcadeFlashOverlay'),
+            arcadeFinalScore: document.getElementById('arcadeFinalScore'),
+            arcadeFinalCombo: document.getElementById('arcadeFinalCombo'),
+            arcadeFinalCleared: document.getElementById('arcadeFinalCleared'),
+            arcadeWrongSummary: document.getElementById('arcadeWrongSummary'),
+            arcadeWrongList: document.getElementById('arcadeWrongList'),
+            arcadeResultEmoji: document.getElementById('arcadeResultEmoji'),
+            arcadeResultTitle: document.getElementById('arcadeResultTitle'),
+            arcadeResultSub: document.getElementById('arcadeResultSub'),
+            ignoreSpacesToggle: document.getElementById('ignoreSpacesToggle'),
+            instantCheckToggle: document.getElementById('instantCheckToggle'),
+            showHintAllToggle: document.getElementById('showHintAllToggle'),
+            toggleFontBtn: document.getElementById('toggleFontBtn'),
+            fontMinusBtn: document.getElementById('fontMinusBtn'),
+            fontPlusBtn: document.getElementById('fontPlusBtn'),
+            themeToggleBtn: document.getElementById('themeToggleBtn'),
+            sunIcon: document.getElementById('sunIcon'),
+            moonIcon: document.getElementById('moonIcon'),
+            revealAllBtn: document.getElementById('revealAllBtn'),
+            gradeAllBtn: document.getElementById('gradeAllBtn'),
+            resetAllBtn: document.getElementById('resetAllBtn'),
+            retryWrongBtn: document.getElementById('retryWrongBtn'),
+            copyResultBtn: document.getElementById('copyResultBtn'),
+            resetFilterBtn: document.getElementById('resetFilterBtn'),
+            customModal: document.getElementById('customModal'),
+            modalTitle: document.getElementById('modalTitle'),
+            modalMessage: document.getElementById('modalMessage'),
+            modalCancelBtn: document.getElementById('modalCancelBtn'),
+            modalConfirmBtn: document.getElementById('modalConfirmBtn'),
+            toast: document.getElementById('toast')
+        };
+
+        function extractInitials(str) {
+            const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+            let res = '';
+            for (const ch of str) {
+                const code = ch.charCodeAt(0);
+                res += (code >= 0xAC00 && code <= 0xD7A3) ? CHOSUNG[Math.floor((code - 0xAC00) / 588)] : ch;
+            }
+            return res;
+        }
+
+        function normalizeText(text, ignoreSpaces) {
+            const safe = (text || '').trim();
+            return ignoreSpaces ? safe.replace(/\s+/g, '') : safe.replace(/\s+/g, ' ');
+        }
+
+        function evaluateBlank(blank, userInput) {
+            const raw = (userInput || '').trim();
+            if (!raw) return 'empty';
+            return normalizeText(raw, state.ignoreSpaces) === normalizeText(blank.answer, state.ignoreSpaces) ? 'correct' : 'wrong';
+        }
+
+        function calcInputWidth(answerText, currentValue) {
+            const len = Math.max((currentValue || '').length, Math.min(answerText.length, 4));
+            const px = Math.max(len * 18 + 26, 76);
+            return `${px}px`;
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    answers: state.answers, results: state.results,
+                    hintUsedVerses: state.hintUsedVerses, revealUsedVerses: state.revealUsedVerses,
+                    ignoreSpaces: state.ignoreSpaces, instantCheck: state.instantCheck,
+                    fontFamily: state.fontFamily, fontSizeStep: state.fontSizeStep,
+                    darkMode: state.darkMode, elapsedSeconds: state.elapsedSeconds,
+                    gradedOnce: state.gradedOnce
+                }));
+            } catch (_) {}
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) state = { ...state, ...JSON.parse(saved) };
+                else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) state.darkMode = true;
+            } catch (_) {}
+        }
+
+        function applyAppearance() {
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            els.sunIcon.classList.toggle('hidden', !state.darkMode);
+            els.moonIcon.classList.toggle('hidden', state.darkMode);
+            els.toggleFontBtn.textContent = state.fontFamily === 'serif' ? '고딕체' : '명조체';
+            els.ignoreSpacesToggle.checked = state.ignoreSpaces;
+            els.instantCheckToggle.checked = state.instantCheck;
+            els.showHintAllToggle.checked = state.showHintAll;
+
+            const activeCls = ['bg-white', 'dark:bg-slate-700', 'text-indigo-600', 'dark:text-indigo-300', 'shadow-sm'];
+            const inactiveCls = ['text-stone-600', 'dark:text-slate-400'];
+            [els.modeAllBtn, els.modeSingleBtn, els.modeArcadeBtn].forEach(b => {
+                b.classList.remove(...activeCls);
+                b.classList.add(...inactiveCls);
+            });
+
+            if (state.viewMode === 'all') {
+                els.modeAllBtn.classList.add(...activeCls);
+                els.modeAllBtn.classList.remove(...inactiveCls);
+                els.filterRow.classList.remove('hidden');
+                els.singleNav.classList.add('hidden');
+                els.quizContainer.classList.remove('hidden');
+                els.arcadeContainer.classList.add('hidden');
+                els.bottomActionBar.classList.remove('hidden');
+            } else if (state.viewMode === 'single') {
+                els.modeSingleBtn.classList.add(...activeCls);
+                els.modeSingleBtn.classList.remove(...inactiveCls);
+                els.filterRow.classList.add('hidden');
+                els.singleNav.classList.remove('hidden');
+                els.quizContainer.classList.remove('hidden');
+                els.arcadeContainer.classList.add('hidden');
+                els.bottomActionBar.classList.remove('hidden');
+            } else {
+                els.modeArcadeBtn.classList.add(...activeCls);
+                els.modeArcadeBtn.classList.remove(...inactiveCls);
+                els.filterRow.classList.add('hidden');
+                els.singleNav.classList.add('hidden');
+                els.quizContainer.classList.add('hidden');
+                els.emptyState.classList.add('hidden');
+                els.resultBanner.classList.add('hidden');
+                els.arcadeContainer.classList.remove('hidden');
+                els.bottomActionBar.classList.add('hidden');
+            }
+            els.revealAllBtn.textContent = QUIZ_DATA.every(q => state.revealedVerses[q.id]) ? '전체 정답 숨기기' : '전체 정답 보기';
+        }
+
+        function getFontSizeClass() {
+            const map = {
+                '-3': 'text-[13px] leading-[1.9]',
+                '-2': 'text-sm leading-[2.0]',
+                '-1': 'text-[15px] sm:text-base leading-[2.1]',
+                '0': 'text-[17px] sm:text-lg leading-[2.3]',
+                '1': 'text-lg sm:text-xl leading-[2.35]',
+                '2': 'text-xl sm:text-2xl leading-[2.4]'
+            };
+            return map[String(state.fontSizeStep)] || map['0'];
+        }
+
+        function getUsageRefs(mapObj) {
+            return QUIZ_DATA.filter(q => mapObj[q.id]).map(q => q.ref);
+        }
+
+        function updateStats() {
+            let filled = 0, correct = 0, wrong = 0;
+            ALL_BLANKS.forEach(b => {
+                if ((state.answers[b.id] || '').trim().length > 0) filled++;
+                if (state.results[b.id] === 'correct') correct++;
+                if (state.results[b.id] === 'wrong') wrong++;
+            });
+            els.filledCount.textContent = filled;
+            els.correctCount.textContent = correct;
+            els.wrongCount.textContent = wrong;
+            const hintRefs = getUsageRefs(state.hintUsedVerses);
+            const revealRefs = getUsageRefs(state.revealUsedVerses);
+            els.hintUsedCount.textContent = hintRefs.length;
+            els.revealUsedCount.textContent = revealRefs.length;
+
+            els.progressBar.style.width = `${Math.round((filled / TOTAL_BLANKS) * 100)}%`;
+            els.progressBar.classList.toggle('bg-emerald-500', correct === TOTAL_BLANKS);
+            els.progressBar.classList.toggle('bg-indigo-500', correct !== TOTAL_BLANKS);
+
+            if (state.gradedOnce && state.viewMode !== 'arcade') {
+                renderResultBanner(correct, wrong, TOTAL_BLANKS - filled, hintRefs, revealRefs);
+            } else {
+                els.resultBanner.classList.add('hidden');
+            }
+        }
+
+        function renderResultBanner(correct, wrong, empty, hintRefs, revealRefs) {
+            const score = Math.round((correct / TOTAL_BLANKS) * 100);
+            els.resultBanner.className = 'mb-5 rounded-2xl p-4 sm:p-5 border shadow-sm transition-all ' + (
+                correct === TOTAL_BLANKS
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200'
+                    : 'bg-indigo-50 border-indigo-200 text-indigo-900 dark:bg-indigo-950/40 dark:border-indigo-800 dark:text-indigo-200'
+            );
+            els.bannerTitle.textContent = correct === TOTAL_BLANKS ? `🎉 완벽합니다! 100점 (${correct}/${TOTAL_BLANKS})` : `📝 채점 결과: ${score}점 (정답 ${correct}/${TOTAL_BLANKS})`;
+            els.bannerDesc.textContent = `오답 ${wrong}개, 빈칸 ${empty}개 · 소요 시간: ${formatTime(state.elapsedSeconds)}`;
+            const logs = [];
+            if (hintRefs.length) logs.push(`💡 힌트(${hintRefs.length}): ${hintRefs.join(', ')}`);
+            if (revealRefs.length) logs.push(`👀 정답확인(${revealRefs.length}): ${revealRefs.join(', ')}`);
+            els.bannerUsageLog.textContent = logs.join('  |  ');
+            els.retryWrongBtn.classList.toggle('hidden', correct === TOTAL_BLANKS);
+        }
+
+        function renderQuiz() {
+            if (state.viewMode === 'arcade') return;
+            const list = state.viewMode === 'single'
+                ? [QUIZ_DATA[state.currentIndex]]
+                : state.filter === 'unsolved'
+                    ? QUIZ_DATA.filter(q => q.segments.filter(s => typeof s === 'object').some(b => state.results[b.id] !== 'correct'))
+                    : state.filter === 'wrong'
+                        ? QUIZ_DATA.filter(q => q.segments.filter(s => typeof s === 'object').some(b => state.results[b.id] === 'wrong'))
+                        : QUIZ_DATA;
+
+            els.quizContainer.innerHTML = '';
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const active = btn.dataset.filter === state.filter;
+                btn.className = active
+                    ? 'filter-btn px-2.5 py-1 rounded-full font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition'
+                    : 'filter-btn px-2.5 py-1 rounded-full font-medium bg-stone-50 dark:bg-slate-800 text-stone-600 dark:text-slate-400 border border-stone-200 dark:border-slate-700 transition';
+            });
+
+            if (state.viewMode === 'single') {
+                els.singleCounter.textContent = `${state.currentIndex + 1} / ${QUIZ_DATA.length}`;
+                els.prevVerseBtn.disabled = state.currentIndex === 0;
+                els.nextVerseBtn.disabled = state.currentIndex === QUIZ_DATA.length - 1;
+            }
+
+            if (list.length === 0) { els.emptyState.classList.remove('hidden'); return; }
+            els.emptyState.classList.add('hidden');
+
+            const fontClass = state.fontFamily === 'serif' ? 'font-serif' : 'font-sans';
+            const sizeClass = getFontSizeClass();
+
+            list.forEach(q => {
+                const blanks = q.segments.filter(s => typeof s === 'object');
+                const results = blanks.map(b => state.results[b.id]);
+                const qStatus = results.every(r => r === 'correct') ? 'correct' : results.some(r => r === 'wrong') ? 'wrong' : 'none';
+                const isRevealed = !!state.revealedVerses[q.id];
+                const isHinted = state.showHintAll || !!state.hintedVerses[q.id];
+
+                let borderCls = 'border-stone-200 dark:border-slate-800';
+                let badge = '';
+                if (qStatus === 'correct') { borderCls = 'border-emerald-300 dark:border-emerald-700/80'; badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">정답</span>`; }
+                else if (qStatus === 'wrong') { borderCls = 'border-rose-300 dark:border-rose-700/80'; badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300">오답</span>`; }
+                if (state.hintUsedVerses[q.id]) badge += ` <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300">힌트</span>`;
+                if (state.revealUsedVerses[q.id]) badge += ` <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">정답봄</span>`;
+
+                const card = document.createElement('article');
+                card.id = `verse-card-${q.id}`;
+                card.className = `bg-white dark:bg-slate-900 rounded-2xl border ${borderCls} p-4 sm:p-6 shadow-sm transition-all`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-100 dark:border-slate-800">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-slate-200 font-bold text-xs sm:text-sm">${String(q.id).padStart(2, '0')}</span>
+                            <span class="font-bold text-indigo-700 dark:text-indigo-400 text-sm sm:text-base">${q.ref}</span>
+                            ${badge}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-action="hint" data-qid="${q.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-stone-50 dark:bg-slate-800 border-stone-200 dark:border-slate-700 text-stone-600 dark:text-slate-300">초성 힌트</button>
+                            <button type="button" data-action="reveal" data-qid="${q.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-stone-50 dark:bg-slate-800 border-stone-200 dark:border-slate-700 text-stone-600 dark:text-slate-300">${isRevealed ? '정답 닫기' : '정답 보기'}</button>
+                            <button type="button" data-action="check" data-qid="${q.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300">확인</button>
+                        </div>
+                    </div>`;
+
+                const body = document.createElement('div');
+                body.className = `${fontClass} ${sizeClass} text-stone-800 dark:text-slate-100 break-keep`;
+
+                q.segments.forEach(seg => {
+                    if (typeof seg === 'string') {
+                        const sp = document.createElement('span');
+                        sp.textContent = seg;
+                        body.appendChild(sp);
+                    } else {
+                        const val = state.answers[seg.id] || '';
+                        const res = state.results[seg.id];
+                        const inputStyle = res === 'correct'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold'
+                            : res === 'wrong'
+                                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-900 dark:text-rose-200'
+                                : 'bg-stone-50 dark:bg-slate-800/80 border-stone-300 dark:border-slate-600 text-stone-900 dark:text-white';
+
+                        const wrapper = document.createElement('span');
+                        wrapper.className = 'inline-flex items-baseline flex-nowrap w-fit max-w-full align-baseline mx-0.5 my-1 px-2 py-0.5 rounded-xl bg-stone-100/70 dark:bg-slate-800/50 border border-stone-200/80 dark:border-slate-700/80';
+                        wrapper.innerHTML = `<span class="text-stone-400 font-sans select-none mr-1 text-sm">(${seg.num}</span>`;
+
+                        const inp = document.createElement('input');
+                        inp.type = 'text';
+                        inp.dataset.blankId = seg.id;
+                        inp.dataset.qid = q.id;
+                        inp.value = val;
+                        inp.autocomplete = 'off';
+                        inp.spellcheck = false;
+                        inp.placeholder = isHinted ? extractInitials(seg.answer) : '입력';
+                        inp.style.width = calcInputWidth(seg.answer, val);
+                        inp.className = `blank-input px-2 py-1 rounded-lg border-b-2 text-center font-sans ${inputStyle}`;
+
+                        wrapper.appendChild(inp);
+                        if (res === 'correct') wrapper.insertAdjacentHTML('beforeend', `<span class="text-emerald-600 dark:text-emerald-400 font-bold ml-1 text-sm select-none">✓</span>`);
+                        else if (res === 'wrong') wrapper.insertAdjacentHTML('beforeend', `<span class="text-rose-600 dark:text-rose-400 font-bold ml-1 text-sm select-none">✕</span>`);
+                        wrapper.insertAdjacentHTML('beforeend', `<span class="text-stone-400 font-sans select-none ml-1 text-sm">)</span>`);
+                        body.appendChild(wrapper);
+                    }
+                });
+                card.appendChild(body);
+
+                const footItems = [];
+                if (isRevealed) {
+                    blanks.forEach(b => footItems.push(`<div class="text-xs sm:text-sm text-sky-700 dark:text-sky-300"><strong>${b.num} 정답:</strong> ${b.answer}</div>`));
+                } else if (isHinted) {
+                    footItems.push(`<div class="text-xs sm:text-sm text-amber-700 dark:text-amber-300">💡 초성: ${blanks.map(b => `${b.num} ${extractInitials(b.answer)}`).join(' · ')}</div>`);
+                }
+                if (footItems.length) {
+                    const ft = document.createElement('div');
+                    ft.className = 'mt-3 pt-3 border-t border-dashed border-stone-200 dark:border-slate-700 space-y-1';
+                    ft.innerHTML = footItems.join('');
+                    card.appendChild(ft);
+                }
+                els.quizContainer.appendChild(card);
+            });
+            updateStats();
+        }
+
+        function focusNextBlank(currentBlankId) {
+            const inputs = Array.from(document.querySelectorAll('#quizContainer .blank-input'));
+            const idx = inputs.findIndex(el => Number(el.dataset.blankId) === Number(currentBlankId));
+            if (idx >= 0 && idx < inputs.length - 1) {
+                const nextEl = inputs[idx + 1];
+                nextEl.focus();
+                nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else if (state.viewMode === 'single' && state.currentIndex < QUIZ_DATA.length - 1) {
+                state.currentIndex++;
+                renderQuiz();
+                const first = document.querySelector('#quizContainer .blank-input');
+                if (first) { first.focus(); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            }
+        }
+
+        function applyInlineInputStatus(inputEl, status) {
+            inputEl.classList.remove(
+                'bg-stone-50','dark:bg-slate-800/80','border-stone-300','dark:border-slate-600','text-stone-900','dark:text-white',
+                'bg-emerald-50','dark:bg-emerald-950/40','border-emerald-500','text-emerald-900','dark:text-emerald-200','font-semibold',
+                'bg-rose-50','dark:bg-rose-950/40','border-rose-500','text-rose-900','dark:text-rose-200'
+            );
+            if (status === 'correct') inputEl.classList.add('bg-emerald-50','dark:bg-emerald-950/40','border-emerald-500','text-emerald-900','dark:text-emerald-200','font-semibold');
+            else if (status === 'wrong') inputEl.classList.add('bg-rose-50','dark:bg-rose-950/40','border-rose-500','text-rose-900','dark:text-rose-200');
+            else inputEl.classList.add('bg-stone-50','dark:bg-slate-800/80','border-stone-300','dark:border-slate-600','text-stone-900','dark:text-white');
+        }
+
+        function checkSingleVerse(qid) {
+            const q = QUIZ_DATA.find(item => item.id === Number(qid));
+            if (!q) return;
+            const blanks = q.segments.filter(s => typeof s === 'object');
+            let ok = 0;
+            blanks.forEach(b => {
+                const res = evaluateBlank(b, state.answers[b.id]);
+                state.results[b.id] = res;
+                if (res === 'correct') ok++;
+            });
+            saveState();
+            renderQuiz();
+            showToast(ok === blanks.length ? `✅ ${q.ref} 정답입니다!` : `📝 ${q.ref} 확인 완료 (${ok}/${blanks.length})`);
+        }
+
+        function gradeAll() {
+            let ok = 0;
+            ALL_BLANKS.forEach(b => {
+                const res = evaluateBlank(b, state.answers[b.id]);
+                state.results[b.id] = res;
+                if (res === 'correct') ok++;
+            });
+            state.gradedOnce = true;
+            if (state.viewMode === 'all') state.filter = 'all';
+            saveState();
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`채점 완료: ${ok}/${TOTAL_BLANKS} 정답`);
+        }
+
+        function retryWrongOnly() {
+            ALL_BLANKS.forEach(b => {
+                if (state.results[b.id] !== 'correct') { state.answers[b.id] = ''; delete state.results[b.id]; }
+            });
+            state.revealedVerses = {}; state.gradedOnce = false;
+            if (state.viewMode === 'all') state.filter = 'unsolved';
+            saveState(); renderQuiz();
+        }
+
+        function resetAllConfirmed() {
+            state.answers = {}; state.results = {}; state.revealedVerses = {}; state.hintedVerses = {};
+            state.hintUsedVerses = {}; state.revealUsedVerses = {};
+            state.gradedOnce = false; state.elapsedSeconds = 0; state.filter = 'all'; state.currentIndex = 0;
+            updateTimerDisplay(); saveState(); renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('초기화되었습니다.');
+        }
+
+        function copyResults() {
+            const correct = ALL_BLANKS.filter(b => state.results[b.id] === 'correct').length;
+            const text = `[요한계시록 22장 결과]\n점수: ${Math.round((correct / TOTAL_BLANKS) * 100)}점 (${correct}/${TOTAL_BLANKS})\n소요 시간: ${formatTime(state.elapsedSeconds)}`;
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('결과를 복사했습니다!'); } catch (_) {}
+            document.body.removeChild(ta);
+        }
+
+        function formatTime(sec) {
+            return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+        }
+
+        function updateTimerDisplay() { els.timerDisplay.textContent = formatTime(state.elapsedSeconds); }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (!document.hidden && !state.gradedOnce && state.viewMode !== 'arcade') {
+                    state.elapsedSeconds++;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function showToast(msg) {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            els.toast.textContent = msg;
+            els.toast.classList.remove('hidden', 'toast-exit');
+            els.toast.classList.add('toast-enter');
+            toastTimeout = setTimeout(() => {
+                els.toast.classList.remove('toast-enter');
+                els.toast.classList.add('toast-exit');
+                setTimeout(() => els.toast.classList.add('hidden'), 250);
+            }, 1800);
+        }
+
+        function openModal({ title, message, confirmText = '확인', isDanger = false, onConfirm }) {
+            els.modalTitle.textContent = title;
+            els.modalMessage.textContent = message;
+            els.modalConfirmBtn.textContent = confirmText;
+            els.modalConfirmBtn.className = isDanger
+                ? 'px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold'
+                : 'px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold';
+            modalConfirmHandler = onConfirm;
+            els.customModal.classList.remove('hidden');
+            els.customModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            els.customModal.classList.add('hidden');
+            els.customModal.classList.remove('flex');
+            modalConfirmHandler = null;
+        }
+
+        /* ================= 아케이드 게임 로직 ================= */
+        let audioCtx = null;
+
+        function getAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return null;
+                    audioCtx = new AudioCtx();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function playArcadeSound(type) {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (type === 'hit') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(980, now + 0.12);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                } else if (type === 'victory') {
+                    const melody = [
+                        { freq: 523.25, start: 0.00, dur: 0.12 },
+                        { freq: 659.25, start: 0.11, dur: 0.12 },
+                        { freq: 783.99, start: 0.22, dur: 0.12 },
+                        { freq: 1046.50, start: 0.34, dur: 0.26 },
+                        { freq: 783.99, start: 0.58, dur: 0.14 }
+                    ];
+                    melody.forEach(n => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        const startAt = now + n.start;
+                        const endAt = startAt + n.dur;
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(n.freq, startAt);
+                        gain.gain.setValueAtTime(0.001, startAt);
+                        gain.gain.linearRampToValueAtTime(0.22, startAt + 0.015);
+                        gain.gain.exponentialRampToValueAtTime(0.001, endAt);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(startAt);
+                        osc.stop(endAt + 0.02);
+                    });
+
+                    const chordStart = now + 0.72;
+                    const chordEnd = chordStart + 1.0;
+                    [523.25, 659.25, 783.99, 1046.50].forEach(freq => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, chordStart);
+                        gain.gain.setValueAtTime(0.001, chordStart);
+                        gain.gain.linearRampToValueAtTime(0.11, chordStart + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, chordEnd);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(chordStart);
+                        osc.stop(chordEnd + 0.04);
+                    });
+
+                    [
+                        { freq: 1318.51, start: 0.78 },
+                        { freq: 1567.98, start: 0.90 }
+                    ].forEach(sp => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        const startAt = now + sp.start;
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(sp.freq, startAt);
+                        gain.gain.setValueAtTime(0.001, startAt);
+                        gain.gain.linearRampToValueAtTime(0.08, startAt + 0.01);
+                        gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.55);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(startAt);
+                        osc.stop(startAt + 0.6);
+                    });
+                } else if (type === 'gameover') {
+                    const notes = [
+                        { freq: 293.66, start: 0.00, dur: 0.30, slideTo: null },
+                        { freq: 277.18, start: 0.35, dur: 0.30, slideTo: null },
+                        { freq: 261.63, start: 0.70, dur: 0.30, slideTo: null },
+                        { freq: 246.94, start: 1.06, dur: 1.05, slideTo: 220.0 }
+                    ];
+                    notes.forEach((n, idx) => {
+                        const osc = ctx.createOscillator();
+                        const filter = ctx.createBiquadFilter();
+                        const gain = ctx.createGain();
+                        const startAt = now + n.start;
+                        const endAt = startAt + n.dur;
+
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(n.freq, startAt);
+
+                        if (n.slideTo !== null) {
+                            osc.frequency.exponentialRampToValueAtTime(n.slideTo, endAt - 0.05);
+                            const lfo = ctx.createOscillator();
+                            const lfoGain = ctx.createGain();
+                            lfo.frequency.setValueAtTime(5.5, startAt);
+                            lfoGain.gain.setValueAtTime(3.5, startAt);
+                            lfo.connect(lfoGain);
+                            lfoGain.connect(osc.frequency);
+                            lfo.start(startAt);
+                            lfo.stop(endAt + 0.05);
+                        }
+
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(950, startAt);
+                        if (idx === notes.length - 1) {
+                            filter.frequency.exponentialRampToValueAtTime(420, endAt);
+                        }
+
+                        gain.gain.setValueAtTime(0.001, startAt);
+                        gain.gain.linearRampToValueAtTime(0.20, startAt + 0.03);
+                        gain.gain.setValueAtTime(0.18, endAt - 0.10);
+                        gain.gain.exponentialRampToValueAtTime(0.001, endAt);
+
+                        osc.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(startAt);
+                        osc.stop(endAt + 0.05);
+                    });
+                } else {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(190, now);
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.30);
+                }
+            } catch (_) {}
+        }
+
+        // 정답 격파 시 입력칸에서 터지는 파편 파티클 이펙트
+        function spawnShatterParticles(targetEl) {
+            if (!targetEl) return;
+            const rect = targetEl.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const colors = ['#10b981', '#34d399', '#6366f1', '#f59e0b', '#38bdf8', '#fde047'];
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('div');
+                p.className = 'shatter-particle';
+                const size = 5 + Math.random() * 8;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${cx}px`;
+                p.style.top = `${cy}px`;
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(p);
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 55 + Math.random() * 110;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist + 25;
+                const rot = (Math.random() - 0.5) * 540;
+                p.animate([
+                    { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0.2) rotate(${rot}deg)`, opacity: 0 }
+                ], {
+                    duration: 500 + Math.random() * 250,
+                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+                }).onfinish = () => p.remove();
+            }
+        }
+
+        function spawnVictoryConfetti() {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight * 0.35;
+            const colors = ['#f59e0b', '#10b981', '#6366f1', '#ec4899', '#38bdf8', '#fde047'];
+            for (let i = 0; i < 36; i++) {
+                const p = document.createElement('div');
+                p.className = 'shatter-particle';
+                const w = 7 + Math.random() * 8;
+                const h = 5 + Math.random() * 10;
+                p.style.width = `${w}px`;
+                p.style.height = `${h}px`;
+                p.style.left = `${cx}px`;
+                p.style.top = `${cy}px`;
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(p);
+                const angle = Math.random() * Math.PI * 2;
+                const vel = 120 + Math.random() * 240;
+                const tx = Math.cos(angle) * vel;
+                const ty = Math.sin(angle) * vel + 60;
+                const rot = (Math.random() - 0.5) * 900;
+                p.animate([
+                    { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0.5) rotate(${rot}deg)`, opacity: 0 }
+                ], {
+                    duration: 950 + Math.random() * 450,
+                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+                }).onfinish = () => p.remove();
+            }
+        }
+
+        function triggerWrongEffect(msg = '틀렸습니다!') {
+            playArcadeSound('miss');
+            els.arcadeFlashOverlay.classList.remove('active');
+            void els.arcadeFlashOverlay.offsetWidth;
+            els.arcadeFlashOverlay.classList.add('active');
+            els.arcadeCard.classList.remove('arcade-shake');
+            void els.arcadeCard.offsetWidth;
+            els.arcadeCard.classList.add('arcade-shake', 'border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+            els.arcadeFeedbackBadge.textContent = `❌ ${msg}`;
+            els.arcadeFeedbackBadge.className = 'px-3 py-1 rounded-full text-sm font-black bg-rose-500 text-white shadow';
+        }
+
+        function stopArcadeTimer() {
+            if (arcade.timerId) { clearInterval(arcade.timerId); arcade.timerId = null; }
+        }
+
+        function updateArcadeHUD() {
+            els.arcadeScore.textContent = arcade.score.toLocaleString();
+            els.arcadeCombo.textContent = arcade.combo;
+            els.arcadeStage.textContent = `${Math.min(arcade.index + 1, arcade.queue.length)} / ${arcade.queue.length}`;
+            els.arcadeLives.innerHTML = '❤️'.repeat(arcade.lives) + '🖤'.repeat(Math.max(0, 3 - arcade.lives));
+        }
+
+        function startArcadeGame() {
+            getAudioContext();
+            stopArcadeTimer();
+            const shuffled = [...QUIZ_DATA];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            arcade.queue = shuffled; arcade.index = 0; arcade.score = 0;
+            arcade.combo = 0; arcade.maxCombo = 0; arcade.cleared = 0; arcade.lives = 3; arcade.locked = false;
+            arcade.wrongItems = [];
+            els.arcadeStartScreen.classList.add('hidden');
+            els.arcadeResultScreen.classList.add('hidden');
+            els.arcadePlayScreen.classList.remove('hidden');
+            loadArcadeQuestion();
+        }
+
+        function loadArcadeQuestion() {
+            if (arcade.lives <= 0 || arcade.index >= arcade.queue.length) { finishArcadeGame(); return; }
+            arcade.locked = false;
+            const q = arcade.queue[arcade.index];
+            updateArcadeHUD();
+            els.arcadeCard.className = 'relative bg-white dark:bg-slate-900 rounded-3xl border-2 border-stone-200 dark:border-slate-700 p-6 sm:p-10 shadow-xl transition-colors duration-200';
+            els.arcadeRef.textContent = q.ref;
+            els.arcadeFeedbackBadge.className = 'hidden';
+            els.arcadeVerseBody.className = `${state.fontFamily === 'serif' ? 'font-serif' : 'font-sans'} ${getFontSizeClass()} font-medium text-stone-900 dark:text-white break-keep`;
+            els.arcadeVerseBody.innerHTML = '';
+
+            const blanks = q.segments.filter(s => typeof s === 'object');
+            const isSingleBlank = blanks.length === 1;
+
+            q.segments.forEach(seg => {
+                if (typeof seg === 'string') {
+                    const sp = document.createElement('span'); sp.textContent = seg; els.arcadeVerseBody.appendChild(sp);
+                } else {
+                    const wrapper = document.createElement('span');
+                    wrapper.className = 'inline-flex items-baseline flex-nowrap w-fit max-w-full mx-0.5 my-1 px-2 py-0.5 rounded-xl bg-stone-100/80 dark:bg-slate-800 border border-stone-300/80 dark:border-slate-600';
+                    const inp = document.createElement('input');
+                    inp.type = 'text'; inp.dataset.blankId = seg.id; inp.autocomplete = 'off'; inp.spellcheck = false; inp.placeholder = '입력';
+                    inp.style.width = calcInputWidth(seg.answer, '');
+                    inp.className = 'arcade-input blank-input px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border-b-2 border-indigo-400 text-center font-sans text-stone-900 dark:text-white';
+                    inp.addEventListener('input', () => {
+                        inp.style.width = calcInputWidth(seg.answer, inp.value);
+                        if (isSingleBlank && !arcade.locked && evaluateBlank(seg, inp.value) === 'correct') {
+                            submitArcadeVerse();
+                        }
+                    });
+                    inp.addEventListener('keydown', (e) => {
+                        if (e.isComposing || e.key !== 'Enter') return;
+                        e.preventDefault();
+                        const allInputs = Array.from(els.arcadeVerseBody.querySelectorAll('.arcade-input'));
+                        const curIdx = allInputs.indexOf(inp);
+                        if (curIdx >= 0 && curIdx < allInputs.length - 1) {
+                            allInputs[curIdx + 1].focus();
+                        } else {
+                            submitArcadeVerse();
+                        }
+                    });
+                    wrapper.appendChild(inp); els.arcadeVerseBody.appendChild(wrapper);
+                }
+            });
+
+            const first = els.arcadeVerseBody.querySelector('.arcade-input');
+            if (first) setTimeout(() => first.focus(), 50);
+
+            stopArcadeTimer();
+            arcade.timeLeft = arcade.timeLimit;
+            updateArcadeTimerUI();
+            arcade.timerId = setInterval(() => {
+                arcade.timeLeft = Math.max(0, arcade.timeLeft - 0.1);
+                updateArcadeTimerUI();
+                if (arcade.timeLeft <= 0) { stopArcadeTimer(); handleArcadeFail('시간 초과!'); }
+            }, 100);
+        }
+
+        function updateArcadeTimerUI() {
+            els.arcadeTimerBar.style.width = `${(arcade.timeLeft / arcade.timeLimit) * 100}%`;
+            els.arcadeTimerText.textContent = `${arcade.timeLeft.toFixed(1)}s`;
+        }
+
+        function submitArcadeVerse() {
+            if (arcade.locked) return;
+            const q = arcade.queue[arcade.index];
+            const blanks = q.segments.filter(s => typeof s === 'object');
+            const inputs = Array.from(els.arcadeVerseBody.querySelectorAll('.arcade-input'));
+            const allCorrect = blanks.every((b, i) => evaluateBlank(b, inputs[i] ? inputs[i].value : '') === 'correct');
+
+            if (allCorrect) {
+                arcade.locked = true; stopArcadeTimer(); playArcadeSound('hit');
+                arcade.combo++; arcade.maxCombo = Math.max(arcade.maxCombo, arcade.combo); arcade.cleared++;
+                const gain = 100 + Math.round(arcade.timeLeft * 10) + arcade.combo * 50;
+                arcade.score += gain;
+                inputs.forEach(inp => spawnShatterParticles(inp));
+                els.arcadeCard.classList.add('arcade-pop', 'border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/30');
+                els.arcadeFeedbackBadge.textContent = `💥 격파! +${gain}점`;
+                els.arcadeFeedbackBadge.className = 'px-3 py-1 rounded-full text-sm font-black bg-emerald-500 text-white shadow';
+                updateArcadeHUD();
+                setTimeout(() => { arcade.index++; loadArcadeQuestion(); }, 650);
+            } else {
+                handleArcadeFail('틀렸습니다!');
+            }
+        }
+
+        function handleArcadeFail(reason) {
+            if (arcade.locked) return;
+            arcade.locked = true; stopArcadeTimer();
+            const q = arcade.queue[arcade.index];
+            const blanks = q.segments.filter(s => typeof s === 'object');
+            const inputs = Array.from(els.arcadeVerseBody.querySelectorAll('.arcade-input'));
+            arcade.wrongItems.push({
+                ref: q.ref,
+                reason,
+                details: blanks.map((b, i) => ({
+                    num: b.num,
+                    answer: b.answer,
+                    userInput: (inputs[i] ? inputs[i].value : '').trim()
+                }))
+            });
+            arcade.combo = 0; arcade.lives--;
+            updateArcadeHUD(); triggerWrongEffect(reason);
+            setTimeout(() => { if (arcade.lives <= 0) finishArcadeGame(); else { arcade.index++; loadArcadeQuestion(); } }, 900);
+        }
+
+        function finishArcadeGame() {
+            stopArcadeTimer();
+            els.arcadePlayScreen.classList.add('hidden');
+            els.arcadeResultScreen.classList.remove('hidden');
+
+            const isAllClear = arcade.cleared === arcade.queue.length;
+            const isFailed = arcade.lives <= 0;
+
+            els.arcadeResultEmoji.className = 'text-5xl mb-3 inline-block';
+            void els.arcadeResultEmoji.offsetWidth;
+
+            if (isAllClear) {
+                els.arcadeResultEmoji.textContent = '🏆';
+                els.arcadeResultEmoji.classList.add('arcade-victory-bounce');
+                els.arcadeResultTitle.textContent = '올 클리어! 완벽합니다!';
+                els.arcadeResultSub.textContent = '요한계시록 22장을 모두 격파하셨습니다! 🎉';
+                playArcadeSound('victory');
+                spawnVictoryConfetti();
+            } else if (!isFailed) {
+                els.arcadeResultEmoji.textContent = '🎉';
+                els.arcadeResultEmoji.classList.add('arcade-victory-bounce');
+                els.arcadeResultTitle.textContent = '완주 성공!';
+                els.arcadeResultSub.textContent = '끝까지 포기하지 않고 완주하셨어요! 틀린 구절만 복습해 보세요.';
+                playArcadeSound('victory');
+                spawnVictoryConfetti();
+            } else {
+                els.arcadeResultEmoji.textContent = '😭';
+                els.arcadeResultEmoji.classList.add('arcade-sad-droop');
+                els.arcadeResultTitle.textContent = '아쉽게 실패...';
+                els.arcadeResultSub.textContent = '모든 기회를 소진했습니다! 틀린 구절을 확인하고 다시 도전해 보세요.';
+                els.arcadeFlashOverlay.classList.remove('active');
+                void els.arcadeFlashOverlay.offsetWidth;
+                els.arcadeFlashOverlay.classList.add('active');
+                playArcadeSound('gameover');
+            }
+
+            els.arcadeFinalScore.textContent = arcade.score.toLocaleString();
+            els.arcadeFinalCombo.textContent = arcade.maxCombo;
+            els.arcadeFinalCleared.textContent = `${arcade.cleared}/${arcade.queue.length}`;
+
+            if (arcade.wrongItems.length > 0) {
+                els.arcadeWrongSummary.classList.remove('hidden');
+                els.arcadeWrongList.innerHTML = arcade.wrongItems.map(item => `
+                    <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200/70 dark:border-rose-900/50">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-rose-700 dark:text-rose-300">${item.ref}</span>
+                            <span class="text-[11px] font-semibold text-rose-500">${item.reason}</span>
+                        </div>
+                        <div class="space-y-0.5 text-stone-700 dark:text-slate-200">
+                            ${item.details.map(d => `<div>${d.num} 정답: <strong class="text-emerald-600 dark:text-emerald-400">${d.answer}</strong> <span class="text-stone-400">(내 입력: ${d.userInput || '없음'})</span></div>`).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                els.arcadeWrongSummary.classList.add('hidden');
+                els.arcadeWrongList.innerHTML = '';
+            }
+        }
+
+        /* ================= 이벤트 바인딩 ================= */
+        function bindEvents() {
+            els.quizContainer.addEventListener('input', (e) => {
+                const target = e.target;
+                if (!target.classList.contains('blank-input')) return;
+                const blankId = Number(target.dataset.blankId);
+                const blankObj = ALL_BLANKS.find(b => b.id === blankId);
+                if (!blankObj) return;
+
+                state.answers[blankId] = target.value;
+                target.style.width = calcInputWidth(blankObj.answer, target.value);
+
+                const res = evaluateBlank(blankObj, target.value);
+                if (state.instantCheck && res === 'correct') {
+                    state.results[blankId] = 'correct';
+                    applyInlineInputStatus(target, 'correct');
+                    updateStats(); saveState();
+                    showToast('✅ 정답입니다!');
+                    setTimeout(() => focusNextBlank(blankId), 200);
+                    return;
+                }
+                if (state.results[blankId]) { delete state.results[blankId]; applyInlineInputStatus(target, undefined); }
+                updateStats(); saveState();
+            });
+
+            els.quizContainer.addEventListener('keydown', (e) => {
+                if (e.isComposing || e.key !== 'Enter') return;
+                const target = e.target;
+                if (!target.classList.contains('blank-input')) return;
+                e.preventDefault();
+                const blankId = Number(target.dataset.blankId);
+                const blankObj = ALL_BLANKS.find(b => b.id === blankId);
+                if (!blankObj) return;
+                const res = evaluateBlank(blankObj, target.value);
+                state.results[blankId] = res;
+                applyInlineInputStatus(target, res);
+                updateStats(); saveState();
+                if (res === 'correct') { showToast('✅ 정답입니다!'); focusNextBlank(blankId); }
+                else { showToast('❌ 다시 확인해 보세요.'); }
+            });
+
+            els.quizContainer.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-action]');
+                if (!btn) return;
+                const action = btn.dataset.action, qid = Number(btn.dataset.qid);
+                if (action === 'hint') { state.hintedVerses[qid] = !state.hintedVerses[qid]; state.hintUsedVerses[qid] = true; saveState(); renderQuiz(); }
+                else if (action === 'reveal') { state.revealedVerses[qid] = !state.revealedVerses[qid]; if (state.revealedVerses[qid]) state.revealUsedVerses[qid] = true; applyAppearance(); saveState(); renderQuiz(); }
+                else if (action === 'check') checkSingleVerse(qid);
+            });
+
+            els.modeAllBtn.addEventListener('click', () => { stopArcadeTimer(); state.viewMode = 'all'; applyAppearance(); renderQuiz(); });
+            els.modeSingleBtn.addEventListener('click', () => { stopArcadeTimer(); state.viewMode = 'single'; applyAppearance(); renderQuiz(); });
+            els.modeArcadeBtn.addEventListener('click', () => {
+                state.viewMode = 'arcade'; applyAppearance();
+                els.arcadeStartScreen.classList.remove('hidden');
+                els.arcadePlayScreen.classList.add('hidden');
+                els.arcadeResultScreen.classList.add('hidden');
+            });
+
+            els.prevVerseBtn.addEventListener('click', () => {
+                if (state.currentIndex > 0) {
+                    state.currentIndex--;
+                    renderQuiz();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+            els.nextVerseBtn.addEventListener('click', () => {
+                if (state.currentIndex < QUIZ_DATA.length - 1) {
+                    state.currentIndex++;
+                    renderQuiz();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+
+            els.ignoreSpacesToggle.addEventListener('change', (e) => {
+                state.ignoreSpaces = e.target.checked;
+                ALL_BLANKS.forEach(b => {
+                    if (state.results[b.id]) state.results[b.id] = evaluateBlank(b, state.answers[b.id]);
+                });
+                saveState();
+                renderQuiz();
+                showToast(state.ignoreSpaces ? '띄어쓰기 무시 모드로 전환했습니다.' : '띄어쓰기까지 정확히 확인합니다.');
+            });
+            els.instantCheckToggle.addEventListener('change', (e) => {
+                state.instantCheck = e.target.checked;
+                saveState();
+                showToast(state.instantCheck ? '정답 시 자동으로 다음 칸으로 이동합니다.' : '확인 버튼을 누를 때 채점합니다.');
+            });
+            els.showHintAllToggle.addEventListener('change', (e) => {
+                state.showHintAll = e.target.checked;
+                renderQuiz();
+            });
+
+            els.filterRow.addEventListener('click', (e) => {
+                const btn = e.target.closest('.filter-btn');
+                if (!btn) return;
+                state.filter = btn.dataset.filter;
+                renderQuiz();
+            });
+            els.resetFilterBtn.addEventListener('click', () => {
+                state.filter = 'all';
+                renderQuiz();
+            });
+
+            els.toggleFontBtn.addEventListener('click', () => {
+                state.fontFamily = state.fontFamily === 'sans' ? 'serif' : 'sans';
+                saveState();
+                applyAppearance();
+                renderQuiz();
+                if (state.viewMode === 'arcade') {
+                    els.arcadeVerseBody.className = `${state.fontFamily === 'serif' ? 'font-serif' : 'font-sans'} ${getFontSizeClass()} font-medium text-stone-900 dark:text-white break-keep`;
+                }
+            });
+
+            document.querySelectorAll('.arcade-time-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    arcade.timeLimit = Number(btn.dataset.arcadeTime);
+                    document.querySelectorAll('.arcade-time-btn').forEach(b => {
+                        b.className = 'arcade-time-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-stone-700 dark:text-slate-300 transition';
+                    });
+                    btn.className = 'arcade-time-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-indigo-500 bg-indigo-600 text-white transition';
+                });
+            });
+
+            els.arcadeStartBtn.addEventListener('click', startArcadeGame);
+            els.arcadeRetryBtn.addEventListener('click', startArcadeGame);
+            els.arcadeSubmitBtn.addEventListener('click', submitArcadeVerse);
+            els.arcadeQuitBtn.addEventListener('click', () => {
+                stopArcadeTimer();
+                els.arcadePlayScreen.classList.add('hidden');
+                els.arcadeStartScreen.classList.remove('hidden');
+            });
+
+            els.fontPlusBtn.addEventListener('click', () => {
+                if (state.fontSizeStep < 2) {
+                    state.fontSizeStep++;
+                    saveState();
+                    renderQuiz();
+                    if (state.viewMode === 'arcade') els.arcadeVerseBody.className = `${state.fontFamily === 'serif' ? 'font-serif' : 'font-sans'} ${getFontSizeClass()} font-medium text-stone-900 dark:text-white break-keep`;
+                }
+            });
+            els.fontMinusBtn.addEventListener('click', () => {
+                if (state.fontSizeStep > -3) {
+                    state.fontSizeStep--;
+                    saveState();
+                    renderQuiz();
+                    if (state.viewMode === 'arcade') els.arcadeVerseBody.className = `${state.fontFamily === 'serif' ? 'font-serif' : 'font-sans'} ${getFontSizeClass()} font-medium text-stone-900 dark:text-white break-keep`;
+                }
+            });
+            els.themeToggleBtn.addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyAppearance(); });
+
+            els.gradeAllBtn.addEventListener('click', gradeAll);
+            els.retryWrongBtn.addEventListener('click', retryWrongOnly);
+            els.copyResultBtn.addEventListener('click', copyResults);
+            els.revealAllBtn.addEventListener('click', () => {
+                const all = QUIZ_DATA.every(q => state.revealedVerses[q.id]);
+                if (all) { state.revealedVerses = {}; applyAppearance(); renderQuiz(); }
+                else openModal({ title: '전체 정답 보기', message: '21개 모든 문항의 정답을 표시할까요?', confirmText: '표시', onConfirm: () => { QUIZ_DATA.forEach(q => { state.revealedVerses[q.id] = true; state.revealUsedVerses[q.id] = true; }); applyAppearance(); saveState(); renderQuiz(); } });
+            });
+            els.resetAllBtn.addEventListener('click', () => openModal({ title: '초기화', message: '모든 답안과 기록을 지울까요?', confirmText: '초기화', isDanger: true, onConfirm: resetAllConfirmed }));
+            els.modalCancelBtn.addEventListener('click', closeModal);
+            els.modalConfirmBtn.addEventListener('click', () => { const fn = modalConfirmHandler; closeModal(); if (fn) fn(); });
+            els.customModal.addEventListener('click', (e) => { if (e.target === els.customModal) closeModal(); });
+        }
+
+        function init() { loadState(); applyAppearance(); bindEvents(); renderQuiz(); startTimer(); }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    </script>
+</body>
+</html>
+```
